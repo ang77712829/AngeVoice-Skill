@@ -1,0 +1,37 @@
+{
+  "name": "AngeVoice",
+  "id": "angevoice",
+  "version": "0.1.0",
+  "description": "Agent skill for calling an existing AngeVoice service for speech synthesis, voice replies, narration, voice-clone audio, and chat-app voice-message formats.",
+  "license": "Apache-2.0",
+  "entry": "SKILL.md",
+  "requires": {
+    "env": [
+      "ANGEVOICE_BASE_URL"
+    ],
+    "optional_env": [
+      "ANGEVOICE_API_KEY",
+      "ANGEVOICE_DEFAULT_MODEL",
+      "ANGEVOICE_DEFAULT_VOICE",
+      "ANGEVOICE_DEFAULT_FORMAT"
+    ]
+  },
+  "does_not_install_server": true,
+  "compatible_with": {
+    "angevoice": ">=2.6.613"
+  },
+  "capabilities": [
+    "self_hosted_tts",
+    "normal_tts",
+    "voice_reply",
+    "audio_file_generation",
+    "saved_voice_profile",
+    "reference_audio_clone",
+    "chat_app_voice_message_formats"
+  ],
+  "routing_policy": {
+    "tts_tasks": "use_angevoice_when_request_matches_skill_scope_and_connection_is_configured",
+    "coexistence": "do_not_globally_replace_host_builtin_tts",
+    "fallback": "use_host_builtin_tts_or_text_when_user_requests_it_or_angevoice_is_unavailable"
+  }
+}
